@@ -1,0 +1,112 @@
+# yurba-html-webrtc.dll: the engine glue (YurbaHTML-WebRTC/src) linked with the parts of libwebrtc it uses, built by this
+# checkout's own clang with its own flags. apply-patches.ps1 copies this file to src/yurba-html-webrtc/BUILD.gn; build.cmd sets
+# yurba_workspace (the folder with the Yurba projects) in args.gn.
+import("../webrtc.gni")
+
+declare_args() {
+  yurba_workspace = ""
+}
+assert(yurba_workspace != "", "set yurba_workspace in args.gn (build.cmd does)")
+
+config("yurba_html_webrtc_config") {
+  include_dirs = [
+    "$yurba_workspace/YurbaHTML/include",
+    "$yurba_workspace/YurbaHTML-WebRTC/include",
+  ]
+  # the glue is our code: no Chromium style plugin, and the warnings of a library that is not
+  cflags = [
+    "-Wno-shadow",
+    "-Wno-unused-parameter",
+    "-Wno-missing-field-initializers",
+    "-Wno-unreachable-code",
+    "-Wno-sign-compare",
+  ]
+}
+
+rtc_shared_library("yurba-html-webrtc") {
+  visibility = [ "*" ]
+  output_name = "yurba-html-webrtc"
+  src = "$yurba_workspace/YurbaHTML-WebRTC/src"
+  sources = [
+    "$src/alloc.cpp",
+    "$src/json.h",
+    "$src/rtc_codecs.cpp",
+    "$src/rtc_codecs.h",
+    "$src/rtc_engine.cpp",
+    "$src/rtc_mdns.cpp",
+    "$src/rtc_mdns.h",
+    "$src/rtc_media.cpp",
+    "$src/rtc_media.h",
+    "$src/rtc_transform.cpp",
+    "$src/rtc_transform.h",
+  ]
+  configs += [ ":yurba_html_webrtc_config" ]
+  allow_poison = [
+    "audio_codecs",
+    "default_echo_detector",
+    "environment_construction",
+    "software_video_codecs",
+  ]
+  deps = [
+    "//api:async_dns_resolver",
+    "//api:create_modular_peer_connection_factory",
+    "//api:enable_media",
+    "//api:frame_transformer_interface",
+    "//api:jsep",
+    "//api:media_stream_interface",
+    "//api:peer_connection_interface",
+    "//api:rtc_error",
+    "//api:rtc_stats_api",
+    "//api:rtp_parameters",
+    "//api:rtp_transceiver_interface",
+    "//api:scoped_refptr",
+    "//api:set_local_description_observer_interface",
+    "//api:set_remote_description_observer_interface",
+    "//api/audio:audio_device",
+    "//api/audio:audio_processing",
+    "//api/audio:builtin_audio_processing_builder",
+    "//api/audio_codecs:builtin_audio_decoder_factory",
+    "//api/audio_codecs:builtin_audio_encoder_factory",
+    "//api/environment",
+    "//api/environment:environment_factory",
+    "//api/task_queue",
+    "//api/video:adapted_video_track_source",
+    "//api/video:encoded_image",
+    "//api/video:video_frame",
+    "//api/video:video_frame_metadata",
+    "//api/video_codecs:video_codecs_api",
+    "//api/video_codecs:video_decoder_factory_template",
+    "//api/video_codecs:video_decoder_factory_template_dav1d_adapter",
+    "//api/video_codecs:video_decoder_factory_template_libvpx_vp8_adapter",
+    "//api/video_codecs:video_decoder_factory_template_libvpx_vp9_adapter",
+    "//api/video_codecs:video_encoder_factory_template",
+    "//api/video_codecs:video_encoder_factory_template_libaom_av1_adapter",
+    "//api/video_codecs:video_encoder_factory_template_libvpx_vp8_adapter",
+    "//api/video_codecs:video_encoder_factory_template_libvpx_vp9_adapter",
+    "//media:media_constants",
+    "//media:rtc_simulcast_encoder_adapter",
+    "//modules/audio_device:audio_device_default",
+    "//modules/video_coding:video_codec_interface",
+    "//modules/video_coding:webrtc_h264",
+    "//p2p:basic_async_resolver_factory",
+    "//p2p:basic_packet_socket_factory",
+    "//p2p:basic_port_allocator",
+    "//p2p:ice_transport_internal",
+    "//p2p:port_allocator",
+    "//rtc_base:crypto_random",
+    "//rtc_base:ip_address",
+    "//rtc_base:logging",
+    "//rtc_base:mdns_responder_interface",
+    "//rtc_base:network",
+    "//rtc_base:rtc_certificate_generator",
+    "//rtc_base:socket_address",
+    "//rtc_base:ssl",
+    "//rtc_base:threading",
+    "//rtc_base:timeutils",
+    "//third_party/libyuv",
+  ]
+  libs = [
+    "iphlpapi.lib",
+    "ws2_32.lib",
+  ]
+}

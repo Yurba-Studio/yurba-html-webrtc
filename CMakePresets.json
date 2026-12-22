@@ -1,0 +1,104 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "YURBA_PRESET": "${presetName}"
+      }
+    },
+    {
+      "name": "x64-release",
+      "inherits": "base",
+      "displayName": "x64 Release, V8 with the JIT"
+    },
+    {
+      "name": "x64-lite",
+      "inherits": "base",
+      "displayName": "x64 Release, V8 lite (jitless)",
+      "cacheVariables": {
+        "YURBA_JS_ENGINE": "v8lite"
+      }
+    },
+    {
+      "name": "x86-lite",
+      "inherits": "base",
+      "displayName": "Win32 Release, V8 lite",
+      "cacheVariables": {
+        "YURBA_JS_ENGINE": "v8lite"
+      }
+    },
+    {
+      "name": "x64-debug",
+      "inherits": "base",
+      "displayName": "x64 Debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "x64-memcheck",
+      "inherits": "base",
+      "displayName": "x64 AddressSanitizer",
+      "cacheVariables": {
+        "YURBA_MEMCHECK": "ON"
+      }
+    },
+    {
+      "name": "x64-fuzzer",
+      "inherits": "base",
+      "displayName": "x64 libFuzzer + ASan",
+      "cacheVariables": {
+        "YURBA_FUZZER": "ON"
+      }
+    },
+    {
+      "name": "x64-ltcg",
+      "inherits": "base",
+      "displayName": "x64 Release with link-time code generation",
+      "cacheVariables": {
+        "YURBA_LTCG": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "x64-release",
+      "configurePreset": "x64-release"
+    },
+    {
+      "name": "x64-lite",
+      "configurePreset": "x64-lite"
+    },
+    {
+      "name": "x86-lite",
+      "configurePreset": "x86-lite"
+    },
+    {
+      "name": "x64-debug",
+      "configurePreset": "x64-debug"
+    },
+    {
+      "name": "x64-memcheck",
+      "configurePreset": "x64-memcheck"
+    },
+    {
+      "name": "x64-fuzzer",
+      "configurePreset": "x64-fuzzer"
+    },
+    {
+      "name": "x64-ltcg",
+      "configurePreset": "x64-ltcg"
+    }
+  ]
+}

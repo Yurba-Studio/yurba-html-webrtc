@@ -1,0 +1,29 @@
+# libwebrtc for yurba-html-webrtc.dll: the glue and the library in one DLL, built by this checkout's clang (/MD, MSVC STL,
+# RTTI on: the host's objects cross the interface)
+target_os = "win"
+target_cpu = "x64"
+is_debug = false
+is_component_build = false
+is_official_build = false
+is_clang = true
+use_custom_libcxx = false
+use_rtti = true
+use_thin_lto = false
+treat_warnings_as_errors = false
+symbol_level = 1
+dcheck_always_on = false
+enable_iterator_debugging = false
+use_remoteexec = false
+use_siso = false
+# nothing but the library
+rtc_include_tests = false
+rtc_build_examples = false
+rtc_build_tools = false
+rtc_enable_protobuf = false
+# the engine plays and captures audio; H.264 goes through Media Foundation
+rtc_include_internal_audio_device = false
+rtc_use_h264 = false
+# Chrome's codecs: VP8/VP9 (libvpx), AV1 encode (libaom) and decode (dav1d), Opus
+rtc_libvpx_build_vp9 = true
+enable_libaom = true
+rtc_include_dav1d_in_internal_decoder_factory = true

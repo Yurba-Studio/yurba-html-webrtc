@@ -1,0 +1,11 @@
+solutions = [
+  {
+    "name": "src",
+    "url": "https://webrtc.googlesource.com/src.git",
+    "deps_file": "DEPS",
+    "managed": False,
+    "custom_deps": {},
+    "custom_vars": { "checkout_android": False, "checkout_ios": False, "checkout_fuchsia": False, "checkout_clangd": False, "checkout_clang_tidy": False },
+  },
+]
+target_os = ["win"]
